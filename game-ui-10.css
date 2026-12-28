@@ -1,0 +1,158 @@
+/* ============================================================
+   Không Lối Thoát — tinh chỉnh màn hình nhỏ + giảm chuyển động cho trò chơi
+   ============================================================ */
+@media (max-width: 560px) {
+  .g-status { font-size: 0.72rem; padding: 4px 10px; line-height: 1.3; }
+  .g-tip { font-size: 0.72rem; }
+  .g-bar { gap: 6px 8px; padding: 6px 10px 10px; }
+  .g-btn { padding: 9px 18px; font-size: 0.84rem; }
+
+  /* Thẻ & bí mật */
+  .draw-card-wrap { left: 58%; width: 146px; height: 202px; }
+  .deck-fan { left: 4%; top: 46%; width: 62px; height: 88px; }
+  .pcard-name { font-size: 1rem; }
+  .g-card-game .g-status { max-width: 86%; }
+  .mcard-grid { inset: 42px 4% 46px; gap: 6px; }
+  .mcard-front { font-size: 0.6rem; }
+  .door-grid { inset: 42px 4% 46px; gap: 7px; }
+  .door-inside b { font-size: 0.64rem; }
+  .door-inside small { display: none; }
+  .door-no { font-size: 0.9rem; padding: 1px 5px; }
+  .cal-pad { width: 174px; height: 228px; }
+  .cal-day { font-size: 3.8rem; }
+  .cloth-stage { width: 214px; height: 256px; }
+  .cloth-name b { font-size: 1.45rem; }
+  .gift-grid { inset: 42px 4% 46px; gap: 8px; }
+  .gift-pop b { font-size: 0.66rem; }
+  .gift-pop small { display: none; }
+  .balloon { width: 62px; }
+  .balloon-skin { width: 52px; height: 64px; }
+  .balloon-string { height: 22px; margin-top: 5px; }
+  .mosaic-board { width: min(70%, 214px); }
+  .phone-scene { width: 250px; }
+  .scratch-card { height: 162px; }
+  .book-scene { width: min(86%, 264px); }
+  .book-title { font-size: 1.3rem; }
+  .book-popup b { font-size: 0.92rem; }
+  .type-row i { width: 16px; height: 19px; font-size: 0.46rem; }
+  .type-paper { margin-top: 18px; }
+
+  /* Vận động & vật lý */
+  .g-tug-game .tug-chip { font-size: 0.5rem; max-width: 58px; padding: 0 4px; }
+  .g-tug-game .tug-tag { font-size: 0.56rem; padding: 2px 7px; }
+  .plinko-slot, .maze-cup { padding: 1px; }
+  .g-lj-game .lj-board { display: none; }
+  .sling-launcher { left: 13%; bottom: 16%; }
+
+  /* Đấu trường */
+  .br-cols { grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); gap: 4px; }
+  .br-col { padding: 3px 1px; gap: 3px; }
+  .br-side { font-size: 0.6rem; gap: 3px; padding: 2px 1px; }
+  .br-ico { display: none; }
+  .br-col-label { font-size: 0.5rem; letter-spacing: 0.01em; }
+  .br-match { padding: 3px 2px 13px; border-width: 1.5px; border-radius: 8px; box-shadow: 0 2px 0 rgba(31, 42, 68, 0.14); }
+  .br-note { left: 2px; right: 2px; height: 11px; line-height: 11px; font-size: 0.46rem; }
+  .br-matches { gap: 4px; }
+  .br-scroll { inset: 36px 4px 46px; overflow: hidden; }
+  .g-bracket .g-status { max-width: 94%; padding: 3px 9px; line-height: 1.25; }
+  .tap-arena { inset: 46px 3% 48px; grid-template-columns: minmax(0, 1fr) 38px minmax(0, 1fr); gap: 4px; }
+  .tap-fighter small { font-size: 0.46rem; letter-spacing: 0; }
+  .tap-track i { width: 26px; height: 16px; }
+  .g-ice-game .ice-floe { width: 94%; padding: 10px 6px; gap: 5px 4px; }
+  .ice-chip { font-size: 0.58rem; padding: 1px 6px 1px 3px; }
+  .chairs-center { width: 82px; height: 82px; font-size: 1.3rem; }
+  .chairs-center small { font-size: 0.44rem; }
+  .mchair { width: 72px; }
+  .mchair-ico { font-size: 1.45rem; }
+  .mchair b { max-width: 72px; font-size: 0.56rem; }
+
+  /* Trí tuệ */
+  .g-quiz-game .g-board { padding: 46px 8px 10px; gap: 10px; }
+  .opt { min-height: 44px; padding: 9px 6px; font-size: 0.95rem; }
+  .opt-grid { gap: 8px; width: 100%; }
+  .opt-grid.opt-row, .opt-grid.opt-four { gap: 6px; }
+  .opt-emoji { font-size: 1.65rem; }
+  .seq-chip { min-width: 44px; font-size: 1.05rem; padding: 8px 6px; }
+  .sdk-grid { grid-template-columns: repeat(4, 40px); grid-template-rows: repeat(4, 40px); }
+  .sdk-cell { font-size: 1rem; }
+  .math-big { padding: 11px 16px; }
+  .odd-grid { gap: 5px; }
+  .shadow-target { width: 96px; height: 96px; }
+  .shadow-target span { font-size: 2.6rem; }
+  .morse-code { padding: 10px 18px; gap: 8px; }
+  .word-cell { width: 40px; height: 48px; font-size: 1.15rem; }
+  .ttt-board { grid-template-columns: repeat(3, 58px); grid-template-rows: repeat(3, 58px); gap: 6px; padding: 7px; }
+  .ttt-cell { font-size: 1.7rem; }
+  .pattern-row { gap: 6px; }
+  .pattern-chip { width: 45px; height: 45px; font-size: 1.4rem; border-radius: 12px; }
+  .pattern-chip.ask { font-size: 1.3rem; }
+  .oddword-grid { gap: 8px; }
+  .emoji-eq { padding: 11px 12px; gap: 8px; }
+
+  /* Tốc độ */
+  .mole-field { inset: 42px 4% 46px; gap: 6px; }
+  .mole-hole { min-height: 76px; }
+  .beat-row { gap: 6px; }
+  .beat-card { min-width: 66px; padding: 7px 6px; }
+  .rpm-mark { max-width: 58px; font-size: 0.54rem; padding: 0 4px; }
+  .bb-mark { max-width: 54px; font-size: 0.54rem; }
+
+  /* Thiên nhiên */
+  .garden-row { gap: 4px; inset: 42px 3% 46px; }
+  .gp-bloom b { font-size: 0.56rem; padding: 1px 4px; }
+  .garden-pot.watered .gp-bloom { height: 60px; }
+  .nest-row { left: 3%; right: 3%; top: 62px; bottom: 48px; gap: 5px; }
+  .egg-name b { max-width: 86px; font-size: 0.66rem; }
+  .apple-tree .tree-crown { width: 82%; }
+  .pigeons { top: 40%; height: 36%; }
+  .mailbox small { font-size: 0.52rem; padding: 0 3px; }
+  .mailbox-box { height: 40px; }
+  .rain-puddle { height: 100px; }
+  .koi b { max-width: 62px; font-size: 0.5rem; }
+  .lily-pad { width: clamp(58px, 21%, 92px); }
+
+  /* Lễ hội */
+  .bc-dice { top: 42px; gap: 7px; }
+  .bc-die { width: 44px; height: 44px; font-size: 1.4rem; }
+  .bc-grid { top: 100px; gap: 6px; inset-inline: 4%; }
+  .bc-cell { padding: 6px 3px 12px; }
+  .bc-cell b { font-size: 0.7rem; }
+  .bc-cell small { font-size: 0.52rem; }
+  .ring-bottle { width: 40px; }
+  .rb-label { font-size: 0.52rem; }
+  .rt-ring { width: 48px; height: 26px; }
+  .map-title { font-size: 0.72rem; top: 22px; left: 18px; }
+  .map-spot b { max-width: 74px; }
+  .oan-board { top: 46px; gap: 6px; }
+  .oan-cell { min-height: 72px; }
+  .candy-machine { transform: translate(-50%, -50%) scale(0.9); }
+  .juggle-ball { width: 50px; height: 50px; font-size: 0.5rem; }
+  .fw-name b { font-size: 1.35rem; }
+  .coaster-station b { max-width: 54px; font-size: 0.5rem; padding: 0 3px; }
+  .rope-crowd { font-size: 0.5rem; max-width: 70px; }
+  .lion-head span { font-size: 2.6rem; }
+  .loc-card b { max-width: 68px; font-size: 0.52rem; }
+  .sky-lantern small { font-size: 0.52rem; }
+  .mask-row { inset: 50px 4% 52px; gap: 5px; }
+  .mask-face small { font-size: 0.48rem; }
+  .mask-face b { font-size: 0.8rem; }
+
+  /* Nhóm */
+  .team-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; inset: 46px 5% 46px; gap: 8px; }
+  .team-card { height: 44%; min-height: 126px; max-height: 160px; }
+  .team-front i { font-size: 1.5rem; }
+  .team-front b { font-size: 1.02rem; }
+  .group-grid { inset: 44px 4% 46px; gap: 6px; }
+  .group-card { padding: 6px 6px; }
+  .group-members span { font-size: 0.58rem; padding: 1px 4px; }
+  .pass-center { width: 70px; height: 70px; font-size: 0.64rem; }
+  .pass-seat, .count-seat { max-width: 72px; padding: 1px 5px; }
+  .count-center { width: 74px; height: 74px; }
+  .count-center b { font-size: 1.7rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .g *, .g *::before, .g *::after { transition-duration: 0.01ms !important; animation-delay: 0ms !important; }
+  .balloon-skin, .pond-fish, .juggle-ball, .typhoon-funnel i, .lava-spark, .fw-skyline i::before { animation: none !important; }
+  .pond-fish { left: 30%; }
+}

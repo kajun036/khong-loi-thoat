@@ -1,0 +1,17 @@
+# Local work files and old unrelated project builds (not part of the site)
+.cloud-attachments/
+.freebuff/
+.sites/
+.unslop-anything/
+public/
+site-dist/
+so-do/
+src/pose.js
+src/reference.js
+src/scoring.js
+server.mjs
+package.json
+deploy-preview.json
+freebuff-ssr-worker.mjs
+node_modules/
+*.log

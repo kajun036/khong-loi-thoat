@@ -1,0 +1,139 @@
+/* ============================================================
+   Không Lối Thoát — giao diện trong sân khấu (phần 6: Tốc độ & phản xạ, 61–70)
+   ============================================================ */
+
+/* ---------- 61 Đèn xanh bắt tên ---------- */
+.g-traffic-game .g-board { background: linear-gradient(180deg, #e8eef8, #f6f1e4); }
+.traffic { position: absolute; inset: 46px 7% 48px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; }
+.traffic-light { display: flex; gap: 7px; padding: 8px 10px; background: #23314f; border: 2.5px solid var(--ink); border-radius: 18px; box-shadow: 0 5px 0 #0d1426; }
+.traffic-light i { display: block; width: 32px; height: 32px; border-radius: 50%; background: #44506e; transition: background 0.15s, box-shadow 0.15s; }
+.traffic-light i.red.on { background: #ff5a47; box-shadow: 0 0 16px #ff5a47; }
+.traffic-light i.yellow.on { background: var(--yellow); box-shadow: 0 0 16px var(--yellow); }
+.traffic-light i.green.on { background: #4ddb8b; box-shadow: 0 0 18px #4ddb8b; }
+.traffic-screen { width: min(100%, 320px); padding: 12px 16px; background: var(--ink); border: 2.5px solid var(--ink); border-radius: 16px; box-shadow: 0 5px 0 var(--cat); text-align: center; color: #fffdf7; }
+.traffic-screen small { display: block; margin-bottom: 2px; font-size: 0.6rem; font-weight: 800; letter-spacing: 0.14em; color: var(--yellow); }
+.traffic-screen b { display: block; font-family: var(--display); font-weight: 900; font-size: clamp(1.5rem, 5vw, 2.1rem); line-height: 1.1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.traffic-screen b.locked { color: var(--yellow); animation: gPop 0.4s var(--ease-pop) both; }
+.g-traffic-game .g-btn.pulse { background: #1f9d5c; }
+
+/* ---------- 62 Đập chuột chũi ---------- */
+.g-mole-game .g-board { background: linear-gradient(180deg, #dff1ff 0 46%, #cdeab8 46% 100%); }
+.mole-field { position: absolute; inset: 44px 5% 46px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); gap: 8px; }
+.mole-hole { position: relative; padding: 0; background: none; border: 0; overflow: hidden; border-radius: 14px; min-height: 84px; }
+.mole-hole:disabled { cursor: default; }
+.burrow { position: absolute; left: 8%; right: 8%; bottom: 7%; height: 46%; background: radial-gradient(ellipse at 50% 28%, #33241a 0 55%, #5a4027 56% 100%); border: 2.5px solid var(--ink); border-radius: 50%; box-shadow: inset 0 6px 0 rgba(0, 0, 0, 0.25); }
+.mole { position: absolute; left: 50%; bottom: 16%; transform: translate(-50%, 118%); display: flex; flex-direction: column; align-items: center; width: 92%; transition: transform 0.18s cubic-bezier(0.2, 0.9, 0.3, 1.25); z-index: 2; pointer-events: none; }
+.mole i { display: grid; place-items: center; width: clamp(44px, 8vw, 56px); height: clamp(44px, 8vw, 56px); background: #d9a066; border: 2px solid var(--ink); border-radius: 50%; font-style: normal; font-size: clamp(1.3rem, 4.2vw, 1.9rem); line-height: 1; box-shadow: inset -3px -4px 0 rgba(0, 0, 0, 0.15); }
+.mole b { max-width: 100%; margin-top: 2px; padding: 0 6px; background: var(--yellow); border: 1.5px solid var(--ink); border-radius: 999px; font-size: 0.6rem; font-weight: 800; line-height: 1.45; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mole-hole.up .mole { transform: translate(-50%, 0); }
+.mole-hole.up .burrow { box-shadow: inset 0 6px 0 rgba(0, 0, 0, 0.25), 0 0 0 4px rgba(246, 190, 59, 0.45); }
+.mole-hole.caught .mole { transform: translate(-50%, 26%) scale(0.86) rotate(10deg); filter: saturate(0.6); }
+.mole-hole.caught .mole i { background: var(--yellow); }
+.mole-grass { position: absolute; left: 0; right: 0; bottom: 0; height: 9px; background: repeating-linear-gradient(90deg, #4f9a4a 0 8px, #7fbf6a 8px 16px); border-top: 2px solid var(--ink); pointer-events: none; z-index: 3; }
+
+/* ---------- 63 Bắt bướm vàng ---------- */
+.g-bfly-game .g-board { background: linear-gradient(180deg, #d9f1ff 0%, #eef9e6 64%, #cfeabf 100%); }
+.garden-flowers { position: absolute; left: 0; right: 0; bottom: 6px; text-align: center; font-size: 1.4rem; letter-spacing: 6px; opacity: 0.9; pointer-events: none; z-index: 1; }
+.bfly { position: absolute; left: 0; top: 0; display: flex; flex-direction: column; align-items: center; padding: 0; background: none; border: 0; transform: translate(-50%, -50%); z-index: 2; transition: opacity 0.3s; will-change: transform; }
+.bfly i { display: block; font-style: normal; font-size: clamp(1.9rem, 6vw, 2.4rem); line-height: 1; transform: scaleX(var(--flap, 1)); filter: drop-shadow(0 0 7px var(--c)) drop-shadow(0 2px 0 rgba(31, 42, 68, 0.22)); }
+.bfly span { max-width: 78px; margin-top: -2px; padding: 0 6px; background: var(--card); border: 1.5px solid var(--ink); border-radius: 999px; font-size: 0.62rem; font-weight: 800; line-height: 1.45; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; box-shadow: 0 2px 0 rgba(31, 42, 68, 0.15); }
+.bfly:disabled { cursor: default; }
+.bfly.caught { z-index: 6; }
+.bfly.caught i { animation: bflyCatch 0.5s var(--ease-pop) forwards; }
+.bfly.caught span { background: var(--yellow); }
+@keyframes bflyCatch { 50% { transform: scale(1.35) rotate(-10deg); } 100% { transform: scale(0.9); } }
+.g-bfly-game .g-status { background: rgba(255, 253, 247, 0.94); }
+
+/* ---------- 64 Nút bấm trốn tìm ---------- */
+.g-runaway-game .g-board { background: radial-gradient(circle at 50% 46%, #fff7e0, #f4ead6 72%); }
+.run-hint { position: absolute; left: 50%; top: 13%; transform: translateX(-50%); font-size: 0.7rem; font-weight: 700; color: var(--muted); white-space: nowrap; pointer-events: none; }
+.runaway-btn { position: absolute; left: 50%; top: 48%; width: 92px; height: 92px; transform: translate(-50%, -50%); padding: 0; border-radius: 50%; border: 3px solid var(--ink); background: radial-gradient(circle at 34% 28%, #ff9a85, #ef5a3a 55%, #b9341c); color: #fffdf7; font-weight: 800; font-size: 0.72rem; line-height: 1.15; box-shadow: 0 6px 0 rgba(31, 42, 68, 0.28), inset 0 4px 0 rgba(255, 255, 255, 0.28); transition: left 0.16s ease-out, top 0.16s ease-out, transform 0.2s var(--ease-pop); z-index: 3; touch-action: manipulation; }
+.runaway-btn span { pointer-events: none; }
+.runaway-btn.boing { animation: runawayBoing 0.3s var(--ease-pop); }
+@keyframes runawayBoing { 50% { transform: translate(-50%, -50%) scale(1.16) rotate(-8deg); } }
+.runaway-btn.tired { filter: saturate(0.55); animation: tiredPulse 0.5s ease-in-out infinite alternate; }
+@keyframes tiredPulse { to { box-shadow: 0 6px 0 rgba(31, 42, 68, 0.28), 0 0 0 10px rgba(239, 90, 58, 0.16); } }
+.runaway-btn.caught { background: radial-gradient(circle at 34% 28%, #ffe58a, var(--yellow) 60%, #dfa41e); color: var(--ink); transform: translate(-50%, -50%) scale(1.08); animation: gPop 0.4s var(--ease-pop); }
+.runaway-btn:disabled { cursor: default; }
+
+/* ---------- 65 Thổi bong bóng ---------- */
+.g-bubble-game .g-board { background: linear-gradient(180deg, #fbe3ee 0%, #f6f0ff 60%, #e4f1ff 100%); }
+.bb-scale { position: absolute; left: 9%; right: 9%; top: 12%; }
+.bb-bar { height: 16px; background: var(--card); border: 2.5px solid var(--ink); border-radius: 999px; overflow: hidden; box-shadow: 0 3px 0 rgba(31, 42, 68, 0.14); }
+.bb-bar i { display: block; width: 0; height: 100%; background: repeating-linear-gradient(135deg, var(--cat) 0 8px, #f7a9c2 8px 16px); border-radius: 999px; }
+.bb-marks { position: relative; height: 22px; margin-top: 6px; }
+.bb-mark { position: absolute; top: 0; transform: translateX(-50%); max-width: 64px; font-size: 0.6rem; font-weight: 700; color: var(--ink-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: center; }
+.bb-mark.win { padding: 0 5px; background: var(--yellow); border-radius: 999px; box-shadow: 0 1px 0 var(--ink); color: var(--ink); font-weight: 800; z-index: 2; }
+.bb-stage { position: absolute; left: 50%; top: 57%; width: 100%; height: 52%; transform: translate(-50%, -50%); pointer-events: none; }
+.bb-balloon { position: absolute; left: 50%; bottom: 5%; width: 104px; height: 116px; transform: translateX(-50%) scale(var(--s, 0.55)); transform-origin: 50% 100%; display: grid; place-items: center; padding: 10px 12px; background: radial-gradient(circle at 34% 28%, rgba(255, 255, 255, 0.85) 0 8%, transparent 9%), linear-gradient(160deg, #ffb3d1, #ff6fa5 55%, #e04a85); border: 2.5px solid var(--ink); border-radius: 50% 50% 48% 48% / 56% 56% 44% 44%; box-shadow: inset -8px -10px 0 rgba(160, 30, 80, 0.16); transition: transform 0.08s linear, bottom 0.8s cubic-bezier(0.2, 0.7, 0.3, 1), box-shadow 0.25s; z-index: 2; }
+.bb-balloon span { max-width: 100%; font-size: 0.68rem; font-weight: 800; line-height: 1.1; color: #fffdf7; text-align: center; text-shadow: 0 1px 0 rgba(31, 42, 68, 0.5); word-break: break-word; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; }
+.bb-balloon.released { bottom: 60%; }
+.bb-balloon.win { box-shadow: 0 0 0 4px var(--yellow), 0 0 0 6px var(--ink); }
+.bb-knot { position: absolute; left: 50%; bottom: 3.5%; width: 0; height: 0; transform: translateX(-50%); border-left: 8px solid transparent; border-right: 8px solid transparent; border-bottom: 12px solid #e04a85; z-index: 1; }
+.g-bubble-game .g-btn.holding, .g-rpm-game .g-btn.holding { background: var(--cat); box-shadow: 0 4px 0 var(--ink); }
+
+/* ---------- 66 Vòng tua thần tốc ---------- */
+.g-rpm-game .g-board { background: radial-gradient(circle at 50% 52%, #fff7e6 0 36%, #f5e9d2 37% 100%); }
+.rpm-gauge { position: relative; width: min(84%, 330px); aspect-ratio: 5 / 3; margin: 26px auto 0; }
+.rpm-gauge svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.rpm-mark { position: absolute; transform: translate(-50%, -50%); max-width: 66px; padding: 1px 6px; background: var(--card); border: 1.5px solid var(--ink); border-radius: 999px; font-size: 0.6rem; font-weight: 800; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; box-shadow: 0 2px 0 rgba(31, 42, 68, 0.14); z-index: 3; transition: background 0.2s, box-shadow 0.2s; }
+.rpm-mark.win { background: var(--yellow); box-shadow: 0 0 0 2px var(--ink); z-index: 5; }
+.rpm-needle { position: absolute; left: 50%; top: 77%; width: 5px; height: 36%; transform-origin: 50% 100%; transform: translate(-50%, -100%) rotate(-90deg); background: var(--red); border-radius: 999px; box-shadow: 0 1px 0 rgba(31, 42, 68, 0.3); z-index: 4; transition: transform 0.08s linear; display: block; }
+.rpm-needle.locked { background: var(--ink); box-shadow: 0 0 0 2px var(--yellow); }
+.rpm-hub { position: absolute; left: 50%; top: 77%; width: 22px; height: 22px; transform: translate(-50%, -50%); border-radius: 50%; background: var(--ink); border: 2.5px solid var(--card); box-shadow: 0 2px 0 rgba(31, 42, 68, 0.25); z-index: 5; }
+.g-rpm-game .g-status { bottom: 6px; }
+
+/* ---------- 67 Phản xạ ánh sáng ---------- */
+.g-reflex-game .g-board { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 12px 14px 48px; background: linear-gradient(180deg, #eef2fb, #f8f1e3); }
+.reflex-lamp { display: grid; place-items: center; width: 152px; height: 152px; border-radius: 50%; background: #3a4566; border: 3px solid var(--ink); box-shadow: 0 7px 0 rgba(31, 42, 68, 0.22), inset 0 0 0 8px rgba(255, 255, 255, 0.08); transition: background 0.2s, box-shadow 0.2s; }
+.reflex-lamp span { font-size: 3rem; line-height: 1; }
+.reflex-lamp.red { background: #e0553f; box-shadow: 0 7px 0 rgba(31, 42, 68, 0.22), 0 0 26px rgba(224, 85, 63, 0.55); }
+.reflex-lamp.green { background: #3fd486; box-shadow: 0 7px 0 rgba(31, 42, 68, 0.22), 0 0 34px rgba(63, 212, 134, 0.7); animation: gPop 0.3s var(--ease-pop); }
+.reflex-lamp.done { background: var(--yellow); }
+.reflex-read { min-height: 2rem; font-family: var(--display); font-weight: 900; font-size: 1.6rem; color: var(--ink); text-align: center; }
+.g-reflex-game .g-btn.pulse { background: #1f9d5c; }
+
+/* ---------- 68 Phi tiêu xoay ---------- */
+.g-dart-game .g-board { background: radial-gradient(circle at 50% 46%, #fff3dc 0 40%, #f6e6ca 41% 100%); }
+.dart-scene { position: absolute; left: 50%; top: 45%; width: min(72%, 286px); aspect-ratio: 1; transform: translate(-50%, -50%); }
+.dart-board { position: absolute; inset: 0; border-radius: 50%; border: 3px solid var(--ink); box-shadow: 0 7px 0 rgba(31, 42, 68, 0.2), inset 0 0 0 6px rgba(255, 253, 247, 0.35); will-change: transform; }
+.dart-inner { position: absolute; inset: 32%; border-radius: 50%; background: var(--card); border: 2.5px solid var(--ink); z-index: 1; }
+.dart-tag { position: absolute; z-index: 2; transform: translate(-50%, -50%); max-width: 64px; padding: 1px 5px; background: rgba(31, 42, 68, 0.62); border-radius: 6px; font-size: 0.6rem; font-weight: 800; color: #fffdf7; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-shadow: 0 1px 0 rgba(0, 0, 0, 0.45); }
+.dart-tag.win { background: var(--ink); color: var(--yellow); box-shadow: 0 0 0 2px var(--yellow); z-index: 5; }
+.dart-reticle { position: absolute; left: 50%; top: -16px; transform: translateX(-50%); font-size: 1.2rem; line-height: 1; color: var(--red); text-shadow: 0 1px 0 var(--ink); z-index: 5; }
+.dart-pin { position: absolute; left: 50%; top: 50%; font-size: 1.7rem; line-height: 1; transform: translate(-50%, 170%) rotate(-30deg) scale(1.6); opacity: 0; pointer-events: none; z-index: 6; }
+.dart-pin.fly { animation: dartFly 0.42s cubic-bezier(0.3, 0.6, 0.4, 1) forwards; }
+@keyframes dartFly { from { opacity: 1; transform: translate(-50%, 170%) rotate(-30deg) scale(1.6); } to { opacity: 1; transform: translate(-50%, -50%) rotate(0deg) scale(1); } }
+.dart-pin.hit { opacity: 1; transform: translate(-50%, -50%); }
+
+/* ---------- 69 Câu cá may mắn ---------- */
+.g-fish-game .g-board { background: linear-gradient(180deg, #e7f5e0, #d9efd0); }
+.pond { position: absolute; inset: 44px 5% 46px; overflow: hidden; border: 2.5px solid var(--ink); border-radius: 20px; background: linear-gradient(180deg, #c4e8fb 0%, #7fc4ee 46%, #3f90cf 100%); box-shadow: inset 0 8px 0 rgba(255, 255, 255, 0.35), 0 5px 0 rgba(31, 42, 68, 0.16); }
+.pond-fish { position: absolute; left: -34%; top: var(--y, 30%); display: inline-flex; align-items: center; gap: 3px; font-size: 1.2rem; line-height: 1; white-space: nowrap; animation: fishSwim 9s linear infinite; animation-delay: calc(var(--d, 0s) * -1); z-index: 2; }
+.pond-fish b { padding: 0 6px; background: var(--c); border: 1.5px solid var(--ink); border-radius: 999px; font-size: 0.62rem; font-weight: 800; line-height: 1.5; color: var(--ink); box-shadow: 0 2px 0 rgba(31, 42, 68, 0.15); }
+@keyframes fishSwim { from { left: -36%; } to { left: 104%; } }
+.pond-fish.caught { animation: none; z-index: 6; transform: scale(1.12); transition: left 0.45s ease, top 0.45s ease, transform 0.45s var(--ease-pop); filter: drop-shadow(0 0 8px var(--yellow)); }
+.pond-fish.caught b { background: var(--yellow); box-shadow: 0 0 0 2px var(--ink); }
+.pond-ripple { position: absolute; left: 50%; top: 54%; width: 130px; height: 36px; margin-left: -65px; border: 2px solid rgba(255, 255, 255, 0.55); border-radius: 50%; pointer-events: none; }
+.pond-bobber { position: absolute; left: 50%; top: 42%; width: 16px; height: 26px; margin: -13px 0 0 -8px; border-radius: 999px; background: linear-gradient(180deg, #ff5a47 0 50%, #fffdf7 50% 100%); border: 2px solid var(--ink); box-shadow: 0 2px 0 rgba(31, 42, 68, 0.3); opacity: 0; transition: opacity 0.2s; z-index: 5; }
+.pond-bobber.show { opacity: 1; }
+.pond-bobber.nibble { animation: bobNibble 0.15s linear infinite alternate; }
+@keyframes bobNibble { from { translate: 0 3px; } to { translate: 0 -6px; } }
+.pond-bobber.caught { animation: gPop 0.35s var(--ease-pop); }
+.pond-line { position: absolute; left: 50%; top: 0; width: 2px; height: 0; background: rgba(31, 42, 68, 0.55); transform: translateX(-50%); z-index: 4; }
+.pond-grass { position: absolute; left: 0; right: 0; bottom: 0; height: 13px; background: repeating-linear-gradient(90deg, #3f8a4a 0 6px, #62b06a 6px 12px); border-top: 2px solid var(--ink); pointer-events: none; z-index: 3; }
+.g-fish-game .g-btn.pulse { background: #1f9d5c; }
+
+/* ---------- 70 Vỗ tay theo nhịp ---------- */
+.g-beat-game .g-board { background: radial-gradient(circle at 50% 46%, #fff5e0 0 42%, #f8e4c6 43% 100%); }
+.metronome { position: absolute; left: 50%; top: 18px; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 4px; z-index: 3; }
+.metro-body { position: relative; display: block; width: 52px; height: 74px; background: linear-gradient(180deg, #d99a5c, #b8753c); border: 2.5px solid var(--ink); border-radius: 10px 10px 16px 16px; box-shadow: 0 4px 0 rgba(31, 42, 68, 0.2); overflow: hidden; }
+.metro-body i { position: absolute; left: 50%; bottom: 8px; display: block; width: 4px; height: 52px; margin-left: -2px; background: var(--ink); border-radius: 999px; transform-origin: 50% 100%; transform: rotate(-24deg); }
+.metro-body i.swing { animation: metroSwing 0.62s ease-in-out; }
+@keyframes metroSwing { 0% { transform: rotate(-24deg); } 50% { transform: rotate(24deg); } 100% { transform: rotate(-24deg); } }
+.metronome small { font-size: 0.64rem; font-weight: 800; color: var(--ink-soft); }
+.beat-row { position: absolute; left: 4%; right: 4%; top: 52%; transform: translateY(-50%); display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; z-index: 2; }
+.beat-card { flex: 0 1 auto; min-width: 76px; max-width: 146px; padding: 9px 8px; background: var(--card); border: 2.5px solid var(--ink); border-radius: 12px; font-size: clamp(0.66rem, 2.2vw, 0.78rem); font-weight: 700; line-height: 1.15; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; box-shadow: 0 4px 0 rgba(31, 42, 68, 0.14); transition: background 0.12s, transform 0.12s, opacity 0.25s, box-shadow 0.12s; }
+.beat-card.on { background: var(--yellow); transform: scale(1.1) translateY(-3px); box-shadow: 0 0 0 3px var(--ink); z-index: 2; }
+.beat-card.win { background: var(--ink); color: var(--yellow); box-shadow: 0 0 0 3px var(--yellow), 0 4px 0 rgba(31, 42, 68, 0.3); transform: scale(1.12); opacity: 1; }
+.beat-card.dim { opacity: 0.32; }

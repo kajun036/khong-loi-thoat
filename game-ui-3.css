@@ -1,0 +1,170 @@
+/* ============================================================
+   Không Lối Thoát — giao diện trong sân khấu (phần 3: Vận động & vật lý, 25–36)
+   ============================================================ */
+
+/* ---------- 25 Đua ốc sên ---------- */
+.g-race-game .g-board { background: linear-gradient(180deg, #e7f6dc, #d3efc0); }
+.race-track { position: absolute; inset: 42px 6% 46px; display: flex; flex-direction: column; }
+.lane { flex: 1 1 0; min-height: 0; display: flex; align-items: center; position: relative; }
+.lane-strip { position: relative; flex: 1; height: 100%; margin: 0 22px 0 64px; border-bottom: 2px dashed rgba(31, 42, 68, 0.25); display: flex; align-items: center; }
+.lane-name { position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 60px; font-size: 0.66rem; font-weight: 800; color: var(--ink-soft); text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lane-runner { position: absolute; left: 0%; top: 50%; transform: translate(-50%, -50%); font-size: clamp(1.5rem, 4.6vw, 2rem); line-height: 1; will-change: left; filter: drop-shadow(0 2px 0 rgba(31, 42, 68, 0.2)); }
+.lane-who { display: none; }
+.race-finish { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); font-size: 1.3rem; line-height: 1; }
+.lane.won .lane-name { color: var(--cat-ink); }
+.lane.won .lane-runner { animation: gPop 0.45s var(--ease-pop) both; filter: drop-shadow(0 0 8px var(--yellow)); }
+.lane.won .lane-strip { background: linear-gradient(90deg, transparent 60%, rgba(246, 190, 59, 0.35)); border-radius: 999px; }
+
+/* ---------- 26 Kéo co vui nhộn ---------- */
+.g-tug-game .g-board { background: linear-gradient(180deg, #fdf2dc 0 38%, #e3f1d6 38% 100%); }
+.tug-scene { position: absolute; inset: 44px 4% 48px; }
+.tug-center-line { position: absolute; left: 50%; top: 26%; bottom: 12%; border-left: 3px dashed rgba(31, 42, 68, 0.3); }
+.tug-team { position: absolute; top: 6%; width: 44%; display: flex; flex-direction: column; align-items: center; gap: 6px; transition: transform 0.3s; }
+.tug-team.left { left: 0; } .tug-team.right { right: 0; }
+.tug-members { display: flex; flex-wrap: wrap; gap: 3px; justify-content: center; min-height: 20px; }
+.tug-chip { font-size: 0.58rem; font-weight: 800; border: 1.5px solid var(--ink); border-radius: 999px; padding: 1px 5px; background: #ffe0d6; white-space: nowrap; max-width: 70px; overflow: hidden; text-overflow: ellipsis; }
+.tug-team.right .tug-chip { background: #dbe6ff; }
+.tug-people { display: flex; flex-wrap: wrap; justify-content: center; gap: 1px; font-size: clamp(1.2rem, 4vw, 1.7rem); line-height: 1; }
+.tug-people i { font-style: normal; display: block; }
+.tug-team.left .tug-people i { transform: scaleX(-1); }
+.tug-rope { position: absolute; left: 7%; right: 7%; top: 63%; height: 9px; border-radius: 999px; background: repeating-linear-gradient(110deg, #c99357 0 8px, #a56c36 8px 16px); border: 2px solid var(--ink); box-shadow: 0 3px 0 rgba(31, 42, 68, 0.18); }
+.tug-knot { position: absolute; left: 50%; top: 50%; width: 28px; height: 28px; transform: translate(-50%, -50%); border-radius: 8px; background: var(--red); border: 2.5px solid var(--ink); box-shadow: 0 2px 0 rgba(31, 42, 68, 0.3); z-index: 3; }
+.tug-tag { position: absolute; top: 72%; font-size: 0.64rem; font-weight: 800; letter-spacing: 0.08em; padding: 3px 10px; border-radius: 999px; border: 2px solid var(--ink); }
+.tug-tag.left { left: 6%; background: #ffe0d6; color: #9a2f1b; } .tug-tag.right { right: 6%; background: #dbe6ff; color: #1f43ab; }
+.tug-scene.pulling .tug-people { animation: tugStrain 0.3s ease-in-out infinite alternate; }
+@keyframes tugStrain { from { transform: translateX(-3px); } to { transform: translateX(3px); } }
+.tug-team.won .tug-chip { background: var(--yellow); box-shadow: 0 0 0 1.5px var(--ink); }
+.tug-team.won .tug-people { animation: gPop 0.45s var(--ease-pop) both; }
+.tug-scene.pulling .tug-knot { animation: knotGlow 0.3s linear infinite alternate; }
+@keyframes knotGlow { to { box-shadow: 0 0 0 6px rgba(239, 90, 58, 0.25), 0 2px 0 rgba(31, 42, 68, 0.3); } }
+
+/* ---------- 27 Plinko rơi tự do ---------- */
+.plinko-board { position: absolute; left: 50%; top: 46%; width: min(90%, 500px); height: 84%; transform: translate(-50%, -50%); border: 2.5px solid var(--ink); border-radius: 18px; background: linear-gradient(180deg, #eef7ff, #dbeefc); box-shadow: 0 6px 0 rgba(31, 42, 68, 0.18); overflow: hidden; }
+.plinko-pegs { position: absolute; inset: 0; }
+.plinko-peg { position: absolute; width: 9px; height: 9px; border-radius: 50%; background: var(--ink); transform: translate(-50%, -50%); display: block; box-shadow: 0 0 0 2px rgba(255, 253, 247, 0.7); }
+.plinko-ball { position: absolute; left: 50%; top: 3%; width: 20px; height: 20px; border-radius: 50%; background: radial-gradient(circle at 34% 30%, #fff 0 14%, #ff8a6b 35%, var(--red) 70%); border: 2px solid var(--ink); transform: translate(-50%, -50%); z-index: 4; box-shadow: 0 2px 0 rgba(31, 42, 68, 0.25); will-change: left, top; }
+.plinko-ball.landed { animation: gPop 0.35s var(--ease-pop) both; }
+.plinko-slots { position: absolute; left: 0; right: 0; top: 76%; bottom: 4%; }
+.plinko-slot { position: absolute; top: 50%; transform: translate(-50%, -50%); width: calc(var(--w, 14%) - 6px); height: 84%; display: grid; place-items: center; text-align: center; padding: 2px; background: var(--c); color: #fffdf7; border: 2px solid var(--ink); border-radius: 9px 9px 14px 14px; font-size: clamp(0.54rem, 1.8vw, 0.68rem); font-weight: 800; line-height: 1.1; word-break: break-word; overflow: hidden; text-shadow: 0 1px 0 rgba(0, 0, 0, 0.35); box-shadow: 0 3px 0 rgba(31, 42, 68, 0.2); transition: transform 0.25s var(--ease-pop), background 0.2s; }
+.plinko-slot.win { background: var(--yellow); color: var(--ink); text-shadow: none; transform: translate(-50%, -50%) scale(1.1); box-shadow: 0 0 0 3px var(--ink), 0 4px 0 rgba(31, 42, 68, 0.2); z-index: 5; }
+
+/* ---------- 28 Mê cung bi lăn ---------- */
+.g-maze-game .g-board { background: linear-gradient(180deg, #e3f2fc, #cfe6f6); }
+.maze { position: absolute; left: 50%; top: 46%; width: min(88%, 500px); height: 84%; transform: translate(-50%, -50%); border: 2.5px solid var(--ink); border-radius: 18px; background: #f4f9fd; box-shadow: 0 6px 0 rgba(31, 42, 68, 0.18); overflow: hidden; }
+.maze-wall { position: absolute; height: 13px; background: repeating-linear-gradient(90deg, #23314f 0 16px, #3c4b6d 16px 20px); border-radius: 3px; box-shadow: 0 2px 0 rgba(31, 42, 68, 0.2); z-index: 2; display: block; }
+.maze-wall.gap-right { left: 0; right: 14%; } .maze-wall.gap-left { left: 14%; right: 0; }
+.maze-start { position: absolute; left: 50%; top: 2%; transform: translateX(-50%); font-size: 0.56rem; font-weight: 800; letter-spacing: 0.14em; color: var(--ink-soft); opacity: 0.7; white-space: nowrap; }
+.maze-cups { position: absolute; left: 0; right: 0; bottom: 0; height: 16%; display: block; z-index: 1; }
+.maze-cup { position: absolute; top: 50%; transform: translate(-50%, -50%); width: calc(var(--w, 14%) - 4px); height: 88%; display: grid; place-items: center; text-align: center; padding: 2px; background: var(--cat-soft); color: var(--ink); border: 2px solid var(--ink); border-radius: 4px 4px 12px 12px; font-size: clamp(0.52rem, 1.8vw, 0.68rem); font-weight: 800; line-height: 1.1; word-break: break-word; overflow: hidden; transition: background 0.25s, transform 0.25s var(--ease-pop), box-shadow 0.2s; }
+.maze-cup.win { background: var(--yellow); transform: translate(-50%, -62%) scale(1.08); box-shadow: 0 0 0 3px var(--ink); z-index: 5; }
+.maze-ball { position: absolute; left: 50%; top: 4%; width: 19px; height: 19px; border-radius: 50%; background: radial-gradient(circle at 34% 30%, #fff 0 14%, #ff8a6b 35%, var(--red) 70%); border: 2px solid var(--ink); transform: translate(-50%, -50%); z-index: 4; box-shadow: 0 2px 0 rgba(31, 42, 68, 0.25); will-change: left, top; }
+.maze-ball.landed { animation: gPop 0.35s var(--ease-pop) both; }
+
+/* ---------- 29 Gắp thú bông ---------- */
+.claw-machine { position: absolute; left: 50%; top: 46%; width: min(90%, 440px); height: 84%; transform: translate(-50%, -50%); border: 2.5px solid var(--ink); border-radius: 18px; background: linear-gradient(180deg, #e3f3ff 0%, #f6fbff 58%, #f3d9b0 58%, #e8c48e 100%); overflow: hidden; box-shadow: 0 6px 0 rgba(31, 42, 68, 0.18); }
+.claw-rail { position: absolute; left: 5%; right: 5%; top: 9%; height: 6px; border-radius: 999px; background: var(--ink); z-index: 3; }
+.claw-unit { position: absolute; top: 10%; left: 50%; width: 60px; height: 86px; margin-left: -30px; z-index: 4; transition: left 0.35s ease-out, transform 0.6s cubic-bezier(0.4, 0.1, 0.6, 0.9); }
+.claw-rope { position: absolute; left: 50%; top: -4px; width: 4px; height: 30px; margin-left: -2px; background: repeating-linear-gradient(180deg, var(--ink) 0 4px, #9aa6c2 4px 8px); display: block; }
+.claw-head { display: block; width: 36px; height: 24px; margin: 24px auto 0; background: var(--yellow); border: 2.5px solid var(--ink); border-radius: 8px 8px 12px 12px; box-shadow: inset 0 -4px 0 rgba(0, 0, 0, 0.12); }
+.claw-arm { position: absolute; top: 64px; width: 6px; height: 30px; background: #c7d0e2; border: 2px solid var(--ink); border-radius: 999px; display: block; transform-origin: 50% 0; transition: transform 0.25s ease; }
+.claw-arm.l { left: 12px; transform: rotate(24deg); } .claw-arm.r { right: 12px; transform: rotate(-24deg); }
+.claw-unit.closed .claw-arm.l { transform: rotate(-16deg) translateX(2px); } .claw-unit.closed .claw-arm.r { transform: rotate(16deg) translateX(-2px); }
+.claw-unit.dropping { transform: translateY(var(--drop, 120px)); }
+.claw-unit.lifting { transform: translateY(0); }
+.claw-shelf { position: absolute; left: 0; right: 0; top: 58%; height: 34%; }
+.capsule { position: absolute; bottom: 14%; width: 64px; transform: translateX(-50%); text-align: center; z-index: 2; will-change: transform; }
+.cap-top { display: block; height: 28px; margin: 0 auto; width: 46px; background: linear-gradient(90deg, #ffc93c, #ffe89a 48%, #ffc93c); border: 2px solid var(--ink); border-radius: 30px 30px 4px 4px; }
+.cap-bottom { display: grid; place-items: center; height: 22px; width: 46px; margin: 0 auto; background: #ff8f6b; border: 2px solid var(--ink); border-top: 0; border-radius: 4px 4px 22px 22px; font-size: 0.62rem; font-weight: 800; color: var(--ink); }
+.cap-label { display: block; margin-top: 3px; font-size: 0.64rem; font-weight: 800; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 0 2px; }
+.capsule.grabbed { transition: transform 1.1s cubic-bezier(0.4, 0.1, 0.6, 0.9); transform: translate(-50%, calc(-1 * var(--lift, 0px))); z-index: 5; }
+.capsule.grabbed .cap-label { background: var(--card); border-radius: 6px; }
+.capsule.won .cap-label { background: var(--ink); color: var(--yellow); box-shadow: 0 0 0 2px var(--yellow); padding: 1px 5px; }
+.capsule.won .cap-top { box-shadow: 0 0 0 3px var(--yellow); }
+.claw-glass { position: absolute; inset: 0; border-radius: 18px; box-shadow: inset 0 0 0 5px rgba(255, 255, 255, 0.5), inset 0 14px 0 rgba(255, 255, 255, 0.4); pointer-events: none; z-index: 6; }
+
+/* ---------- 30 Nhảy xa đại kiện tướng ---------- */
+.g-lj-game .g-board { background: linear-gradient(180deg, #d9efff 0 34%, #c4e6b4 34% 100%); }
+.power-row { position: absolute; left: 8%; right: 8%; top: 14px; display: flex; align-items: center; gap: 8px; font-size: 0.64rem; font-weight: 800; color: var(--ink-soft); letter-spacing: 0.06em; z-index: 3; }
+.power-track { position: relative; flex: 1; height: 14px; border: 2px solid var(--ink); border-radius: 999px; background: var(--card); }
+.power-track i { position: absolute; left: 50%; top: 50%; width: 14px; height: 24px; border-radius: 5px; background: var(--red); border: 2px solid var(--ink); transform: translate(-50%, -50%); display: block; box-shadow: 0 2px 0 rgba(31, 42, 68, 0.25); }
+.lj-pit { position: absolute; left: 0; right: 0; top: 38%; height: 27%; background: #f1dfb4; border-top: 2.5px solid var(--ink); border-bottom: 2.5px solid var(--ink); overflow: hidden; }
+.lj-zone { position: absolute; top: 0; bottom: 0; display: grid; place-items: center; padding: 3px 2px; text-align: center; background: var(--c); color: #fffdf7; border-right: 2px solid rgba(31, 42, 68, 0.45); font-size: clamp(0.52rem, 1.8vw, 0.66rem); font-weight: 800; line-height: 1.1; word-break: break-word; overflow: hidden; text-shadow: 0 1px 0 rgba(0, 0, 0, 0.35); transition: transform 0.3s var(--ease-pop), box-shadow 0.25s; }
+.lj-zone:first-child { border-left: 2px solid rgba(31, 42, 68, 0.45); }
+.lj-zone.win { box-shadow: inset 0 0 0 3px var(--ink), inset 0 0 0 6px var(--yellow); z-index: 2; transform: scale(1.04); }
+.lj-athlete { position: absolute; left: 8%; top: 26%; width: 60px; margin-left: -30px; z-index: 3; transition: left 0.75s cubic-bezier(0.3, 0.6, 0.4, 1), top 0.75s cubic-bezier(0.3, 0.6, 0.4, 1); text-align: center; }
+.lj-figure { display: block; font-size: 2.2rem; line-height: 1; }
+.lj-athlete.jumping { top: 43%; }
+.lj-athlete.jumping .lj-figure { animation: ljFlip 0.75s ease-in-out; }
+@keyframes ljFlip { from { transform: rotate(0deg) translateY(0); } 50% { transform: rotate(180deg) translateY(-16px); } to { transform: rotate(360deg) translateY(0); } }
+.lj-shadow { display: block; width: 40px; height: 9px; margin: 1px auto 0; border-radius: 50%; background: rgba(31, 42, 68, 0.22); }
+.lj-board { position: absolute; left: 8%; bottom: 20%; font-size: 0.62rem; font-weight: 800; letter-spacing: 0.16em; color: var(--ink-soft); opacity: 0.75; }
+
+/* ---------- 31 Bắn ná cao su ---------- */
+.g-sling-game .g-board { background: linear-gradient(180deg, #dff2ff 0 62%, #d5edc4 62% 100%); }
+.sling-target { position: absolute; width: clamp(44px, 11%, 66px); aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; background: var(--c); border: 2.5px solid var(--ink); display: grid; place-items: center; padding: 4px; box-shadow: 0 4px 0 rgba(31, 42, 68, 0.2), inset 0 0 0 5px rgba(255, 255, 255, 0.32); z-index: 2; transition: transform 0.25s var(--ease-pop), box-shadow 0.25s; }
+.sling-target span { font-size: clamp(0.5rem, 1.7vw, 0.62rem); font-weight: 800; line-height: 1.05; color: #fffdf7; text-align: center; word-break: break-word; text-shadow: 0 1px 0 rgba(0, 0, 0, 0.35); max-height: 100%; overflow: hidden; }
+.sling-target.hit { transform: translate(-50%, -50%) scale(1.12); box-shadow: 0 0 0 4px var(--yellow), 0 0 0 6px var(--ink); z-index: 5; }
+.sling-proj { position: absolute; left: 0; top: 0; width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%; background: radial-gradient(circle at 34% 30%, #fff 0 14%, #ff8a6b 35%, var(--red) 70%); border: 2px solid var(--ink); opacity: 0; z-index: 6; pointer-events: none; }
+.sling-proj.show { opacity: 1; }
+.sling-launcher { position: absolute; left: 16%; bottom: 15%; width: 64px; height: 108px; z-index: 3; }
+.sling-post { position: absolute; bottom: 0; width: 13px; height: 82px; background: linear-gradient(90deg, #a56c36, #d9a96b 50%, #8f5a2b); border: 2.5px solid var(--ink); border-radius: 7px 7px 3px 3px; display: block; }
+.sling-post.l { left: 4px; } .sling-post.r { right: 4px; }
+.sling-band { position: absolute; left: 8px; right: 8px; top: 6px; height: 8px; background: #8a5a34; border: 2px solid var(--ink); border-radius: 999px; z-index: 1; display: block; }
+.sling-pouch { position: absolute; left: 50%; top: 26px; width: 32px; height: 32px; transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(circle at 36% 30%, #ff9a85, var(--red) 60%, #b9341c); border: 2.5px solid var(--ink); color: transparent; font-size: 0; padding: 0; cursor: grab; touch-action: none; z-index: 4; box-shadow: 0 3px 0 rgba(31, 42, 68, 0.28); }
+.sling-pouch.held { cursor: grabbing; }
+
+/* ---------- 32 Chuyền bóng chuyền ---------- */
+.g-volley-game .g-board { background: linear-gradient(180deg, #dff1ff 0 50%, #e8f6dc 50% 100%); }
+.volley-net { position: absolute; left: 0; right: 0; top: 49%; height: 26px; z-index: 1; background: repeating-linear-gradient(90deg, rgba(31, 42, 68, 0.5) 0 2px, transparent 2px 10px), linear-gradient(rgba(31, 42, 68, 0.5), rgba(31, 42, 68, 0.5)) center / 100% 2px no-repeat; opacity: 0.75; }
+.volley-grid { position: absolute; inset: 46px 6% 46px; display: grid; gap: 10px 12px; align-content: center; z-index: 2; }
+.volley-card { display: grid; place-items: center; min-height: 50px; padding: 5px 6px; background: var(--card); border: 2.5px solid var(--ink); border-radius: 14px; text-align: center; font-size: clamp(0.68rem, 2.2vw, 0.82rem); font-weight: 700; line-height: 1.15; color: var(--ink); box-shadow: 0 4px 0 rgba(31, 42, 68, 0.16); transition: transform 0.2s var(--ease-pop), background 0.2s, color 0.2s, box-shadow 0.2s; word-break: break-word; }
+.volley-card.hit { background: var(--yellow); transform: scale(1.04); }
+.volley-card.win { background: var(--cat); color: #fffdf7; transform: scale(1.08); box-shadow: 0 0 0 3px var(--ink), 0 5px 0 rgba(31, 42, 68, 0.2); z-index: 3; }
+.volley-ball { position: absolute; left: 0; top: 0; margin: -19px 0 0 -19px; font-size: 2.1rem; line-height: 1; opacity: 0; z-index: 6; pointer-events: none; will-change: transform; filter: drop-shadow(0 3px 0 rgba(31, 42, 68, 0.25)); }
+
+/* ---------- 33 Đổ domino ---------- */
+.domino-center { position: absolute; left: 50%; top: 50%; width: 112px; height: 112px; transform: translate(-50%, -50%); border-radius: 50%; border: 1.5px dashed var(--line-strong); display: grid; place-items: center; text-align: center; font-size: 0.6rem; font-weight: 800; letter-spacing: 0.1em; line-height: 1.45; color: var(--muted); pointer-events: none; }
+.domino { position: absolute; width: clamp(46px, 8.6%, 64px); transform: translate(-50%, -50%) rotate(var(--tilt)); padding: 6px 4px 5px; background: var(--card); border: 2px solid var(--ink); border-radius: 8px; text-align: center; box-shadow: 0 4px 0 rgba(31, 42, 68, 0.2); z-index: 2; transition: transform 0.3s cubic-bezier(0.3, 0.7, 0.4, 1.2), background 0.25s, opacity 0.25s; }
+.domino:disabled { cursor: default; }
+.domino-line { display: block; height: 2px; margin-bottom: 4px; background: var(--ink); opacity: 0.25; }
+.domino b { display: block; font-size: 0.64rem; line-height: 1.15; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.domino i { display: block; font-style: normal; font-size: 0.52rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.domino.down { transform: translate(-50%, -50%) rotate(calc(var(--tilt) + 74deg)) translateY(8px) scale(0.96); background: #efe6d2; opacity: 0.62; }
+.domino.down.win { opacity: 1; z-index: 5; background: var(--yellow); transform: translate(-50%, -50%) rotate(calc(var(--tilt) + 74deg)) translateY(8px) scale(1.14); box-shadow: 0 0 0 3px var(--ink), 0 5px 0 rgba(31, 42, 68, 0.22); }
+
+/* ---------- 34 Bowling vui nhộn ---------- */
+.bowling-scene { position: absolute; inset: 44px 5% 46px; border: 2.5px solid var(--ink); border-radius: 18px; overflow: hidden; background: linear-gradient(180deg, #f8ead0 0%, #efd8ae 100%); box-shadow: 0 6px 0 rgba(31, 42, 68, 0.18); }
+.bowling-lane { position: absolute; inset: 0; background: repeating-linear-gradient(90deg, transparent 0 38px, rgba(31, 42, 68, 0.07) 38px 41px); border-left: 22px solid rgba(31, 42, 68, 0.08); border-right: 22px solid rgba(31, 42, 68, 0.08); }
+.pin-deck { position: absolute; inset: 0; }
+.pin { position: absolute; width: 56px; transform: translate(-50%, -50%); text-align: center; transition: transform 0.45s cubic-bezier(0.3, 0.6, 0.4, 1), opacity 0.45s; z-index: 2; }
+.pin-name { display: block; margin-bottom: 2px; font-size: clamp(0.5rem, 1.7vw, 0.6rem); font-weight: 800; color: var(--ink); background: rgba(255, 253, 247, 0.85); border-radius: 999px; padding: 0 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pin-body { position: relative; display: block; width: 24px; height: 46px; margin: 0 auto; background: #fffdf7; border: 2.5px solid var(--ink); border-radius: 45% 45% 40% 40% / 30% 30% 50% 50%; box-shadow: inset -4px 0 0 rgba(31, 42, 68, 0.08), 0 3px 0 rgba(31, 42, 68, 0.16); }
+.pin-body::before { content: ""; position: absolute; left: 0; right: 0; top: 14px; height: 5px; background: var(--red); }
+.pin.wobble { animation: pinWobble 0.4s ease-in-out 2; z-index: 4; }
+@keyframes pinWobble { 0%, 100% { transform: translate(-50%, -50%) rotate(0deg); } 25% { transform: translate(-50%, -50%) rotate(-9deg); } 75% { transform: translate(-50%, -50%) rotate(9deg); } }
+.pin.knocked { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) rotate(var(--rot)); opacity: 0.3; }
+.pin.win { z-index: 6; transform: translate(-50%, -50%) scale(1.14); opacity: 1; }
+.pin.win .pin-name { background: var(--ink); color: var(--yellow); }
+.pin.win .pin-body { box-shadow: 0 0 0 4px var(--yellow), 0 0 0 6px var(--ink); }
+.bowl-ball { position: absolute; left: 50%; bottom: 3%; width: 36px; height: 36px; margin-left: -18px; border-radius: 50%; background: radial-gradient(circle at 34% 28%, #8794b4 0 10%, #4c60c9 30%, #24358e 75%); border: 2.5px solid var(--ink); opacity: 0; z-index: 5; }
+.bowl-ball.rolling { animation: bowlRoll 0.7s cubic-bezier(0.3, 0.1, 0.5, 1) forwards; }
+@keyframes bowlRoll { 0% { bottom: 2%; opacity: 1; transform: scale(1); } 80% { opacity: 1; } 100% { bottom: 68%; opacity: 0; transform: scale(0.62); } }
+
+/* ---------- 35 Lốc xoáy lá tên ---------- */
+.g-typhoon-game .g-board { background: linear-gradient(180deg, #e4f2fb 0%, #cfe7ee 60%, #d8eed2 100%); }
+.typhoon-funnel { position: absolute; left: 50%; top: 47%; width: 200px; height: 250px; transform: translate(-50%, -50%); pointer-events: none; }
+.typhoon-funnel i { position: absolute; left: 50%; display: block; border-radius: 50%; border: 3px solid rgba(31, 42, 68, 0.22); background: rgba(255, 253, 247, 0.32); transform: translateX(-50%); animation: funnelSway 2s ease-in-out infinite alternate; }
+.typhoon-funnel i:nth-child(1) { top: 0; width: 168px; height: 66px; } .typhoon-funnel i:nth-child(2) { top: 36px; width: 140px; height: 58px; animation-delay: 0.2s; } .typhoon-funnel i:nth-child(3) { top: 72px; width: 112px; height: 50px; animation-delay: 0.4s; } .typhoon-funnel i:nth-child(4) { top: 106px; width: 86px; height: 42px; animation-delay: 0.6s; } .typhoon-funnel i:nth-child(5) { top: 136px; width: 60px; height: 36px; animation-delay: 0.8s; } .typhoon-funnel i:nth-child(6) { top: 164px; width: 36px; height: 30px; animation-delay: 1s; }
+@keyframes funnelSway { from { transform: translateX(-50%) rotate(-3deg) scaleX(0.96); } to { transform: translateX(-50%) rotate(3deg) scaleX(1.04); } }
+.typhoon-leaf { position: absolute; left: 50%; top: 45%; transform: translate(-50%, -50%) rotate(var(--rot, 0deg)) scale(var(--scale, 1)); max-width: 42%; padding: 4px 9px; background: var(--c); color: #fffdf7; border: 2px solid var(--ink); border-radius: 62% 12% 62% 12% / 62% 22% 62% 22%; font-size: 0.68rem; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-shadow: 0 1px 0 rgba(0, 0, 0, 0.35); z-index: 3; will-change: left, top, transform; transition: opacity 0.3s, background 0.3s, color 0.3s; }
+.typhoon-leaf.faded { opacity: 0.25; }
+.typhoon-leaf.win { background: var(--yellow); color: var(--ink); text-shadow: none; z-index: 6; box-shadow: 0 0 0 3px var(--ink), 0 4px 0 rgba(31, 42, 68, 0.25); }
+
+/* ---------- 36 Bi ve bắn bi ---------- */
+.g-ve-game .g-board { background: linear-gradient(180deg, #e8e0cf 0%, #d9cdb6 100%); }
+.ve-ring { position: absolute; left: 50%; top: 57%; width: 38%; aspect-ratio: 1.9; transform: translate(-50%, -50%); border: 2.5px dashed rgba(31, 42, 68, 0.35); border-radius: 50%; background: rgba(255, 253, 247, 0.4); }
+.ve-marble { position: absolute; width: 50px; height: 50px; transform: translate(-50%, -50%); border-radius: 50%; display: grid; place-items: center; padding: 2px; background: radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.55) 0 9%, transparent 10%), var(--c); border: 2.5px solid var(--ink); color: #fffdf7; font-size: 0.52rem; font-weight: 800; line-height: 1.02; text-align: center; overflow: hidden; text-shadow: 0 1px 0 rgba(0, 0, 0, 0.4); box-shadow: inset -4px -5px 0 rgba(0, 0, 0, 0.14), 0 3px 0 rgba(31, 42, 68, 0.2); transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.3, 1), opacity 0.4s, box-shadow 0.25s; z-index: 3; }
+.ve-marble.scatter { transform: translate(calc(-50% + var(--tx, 0px)), calc(-50% + var(--ty, 0px))) rotate(var(--rot, 0deg)); }
+.ve-marble.win { z-index: 6; box-shadow: 0 0 0 4px var(--yellow), 0 0 0 6px var(--ink); transform: translate(calc(-50% + var(--tx, 0px)), calc(-50% + var(--ty, 0px))) rotate(var(--rot, 0deg)) scale(1.18); }
+.ve-marble.shooter { left: 50%; top: 88%; width: 44px; height: 44px; z-index: 5; background: radial-gradient(circle at 32% 28%, #8794b4 0 12%, #2f3f6a 45%, #131b33 85%); color: var(--yellow); font-size: 0.58rem; box-shadow: 0 0 0 3px rgba(255, 253, 247, 0.7), 0 4px 0 rgba(31, 42, 68, 0.25); transition: top 0.38s cubic-bezier(0.2, 0.8, 0.3, 1); }
+.ve-marble.shooter.fired { top: 58%; }

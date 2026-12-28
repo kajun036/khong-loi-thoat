@@ -1,0 +1,180 @@
+/* ============================================================
+   Không Lối Thoát — giao diện trong sân khấu (phần 9: Lễ hội 91–95, Nhóm 96–100)
+   ============================================================ */
+
+/* ---------- 91 Tàu lượn siêu tốc ---------- */
+.g-coaster-game .g-board { background: linear-gradient(180deg, #cfeaff 0%, #e8f6ff 60%, #d9efc8 100%); }
+.coaster-track { position: absolute; left: 0; right: 0; top: 8%; width: 100%; height: 76%; }
+.coaster-stations { position: absolute; left: 0; right: 0; top: 8%; height: 76%; z-index: 2; pointer-events: none; }
+.coaster-station { position: absolute; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; gap: 0; }
+.coaster-station i { font-style: normal; font-size: 1.05rem; line-height: 1; }
+.coaster-station b { max-width: 76px; padding: 0 5px; background: rgba(255, 253, 247, 0.92); border: 1.5px solid var(--ink); border-radius: 999px; font-size: 0.58rem; font-weight: 800; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; box-shadow: 0 2px 0 rgba(31, 42, 68, 0.14); }
+.coaster-station.win { z-index: 6; }
+.coaster-station.win b { background: var(--yellow); box-shadow: 0 0 0 2px var(--ink); }
+.coaster-station.win i { animation: gPop 0.4s var(--ease-pop) infinite alternate; }
+.coaster-car { position: absolute; left: 6%; top: 70%; z-index: 5; font-size: 2rem; line-height: 1; transform: translate(-50%, -72%); filter: drop-shadow(0 3px 0 rgba(31, 42, 68, 0.25)); will-change: left, top, transform; }
+.coaster-car.stopped { filter: drop-shadow(0 0 10px var(--yellow)) drop-shadow(0 3px 0 rgba(31, 42, 68, 0.25)); }
+.g-coaster-game .g-status { background: rgba(255, 253, 247, 0.94); }
+
+/* ---------- 92 Nhảy dây tập thể ---------- */
+.g-jumprope-game .g-board { background: linear-gradient(180deg, #ffe9d6 0 72%, #e8d2b4 72% 100%); }
+.rope-scene { position: absolute; inset: 44px 4% 48px; overflow: hidden; border-radius: 16px; }
+.rope-crowd-row { position: absolute; left: 0; right: 0; top: 4%; display: flex; flex-wrap: wrap; justify-content: center; gap: 5px; z-index: 3; padding: 0 4px; }
+.rope-crowd { padding: 1px 7px; background: var(--card); border: 1.5px solid var(--ink); border-radius: 999px; font-size: clamp(0.54rem, 1.8vw, 0.64rem); font-weight: 800; line-height: 1.45; color: var(--ink); white-space: nowrap; max-width: 86px; overflow: hidden; text-overflow: ellipsis; transition: background 0.25s, transform 0.25s var(--ease-pop), box-shadow 0.25s; }
+.rope-crowd.win { background: var(--yellow); box-shadow: 0 0 0 2px var(--ink); transform: scale(1.1); z-index: 4; }
+.rope-posts { position: absolute; left: 8%; right: 8%; bottom: 8%; height: 42%; }
+.rope-posts i { position: absolute; bottom: 0; display: block; width: 12px; height: 100%; background: linear-gradient(90deg, #a56c36, #d9a96b 50%, #8f5a2b); border: 2.5px solid var(--ink); border-radius: 6px; }
+.rope-posts i:first-child { left: 0; } .rope-posts i:last-child { right: 0; }
+.rope-arc { position: absolute; left: 11%; right: 11%; top: 22%; bottom: 14%; border: 3px dashed rgba(31, 42, 68, 0.75); border-radius: 50%; opacity: 0; z-index: 2; pointer-events: none; }
+.rope-scene.turning .rope-arc { opacity: 1; animation: ropeArc 0.31s linear infinite alternate; }
+@keyframes ropeArc { from { transform: scaleX(1); } to { transform: scaleX(-0.92); } }
+.rope-scene.tripped .rope-arc { opacity: 0.8; animation: none; transform: rotate(10deg) scaleY(0.72); border-color: var(--red); }
+.rope-skipper { position: absolute; left: 50%; bottom: 14%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 1px; z-index: 4; }
+.rope-skipper span { max-width: 150px; padding: 1px 9px; background: var(--ink); color: var(--yellow); border-radius: 999px; font-size: 0.68rem; font-weight: 800; line-height: 1.45; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rope-person { font-style: normal; font-size: 2.8rem; line-height: 1; filter: drop-shadow(0 3px 0 rgba(31, 42, 68, 0.2)); }
+.rope-skipper.jump { animation: ropeJump 0.32s ease; }
+@keyframes ropeJump { 50% { transform: translateX(-50%) translateY(-22px); } }
+.rope-skipper.trip .rope-person { animation: ropeTrip 0.5s ease forwards; }
+@keyframes ropeTrip { to { transform: translate(26px, 14px) rotate(74deg); } }
+.rope-count { position: absolute; right: 12px; top: 12px; z-index: 4; padding: 3px 10px; background: var(--ink); color: #fffdf7; border-radius: 999px; font-size: 0.62rem; font-weight: 800; letter-spacing: 0.08em; }
+.g-jumprope-game .g-status { background: rgba(255, 253, 247, 0.94); }
+
+/* ---------- 93 Múa lân hái lộc ---------- */
+.g-lion-game .g-board { background: linear-gradient(180deg, #ffe3d6 0%, #fbd0c0 56%, #f4bfa5 100%); }
+.lion-scene { position: absolute; inset: 44px 4% 48px; overflow: hidden; border-radius: 16px; }
+.lion-scene.shake { animation: lionShake 0.2s linear infinite; }
+@keyframes lionShake { 0%, 100% { transform: translateX(-2px); } 50% { transform: translateX(2px); } }
+.lion-pole { position: absolute; left: 50%; top: 36%; bottom: 0; width: 10px; margin-left: -5px; background: linear-gradient(90deg, #a56c36, #d9a96b 50%, #8f5a2b); border: 2.5px solid var(--ink); border-radius: 6px; z-index: 1; }
+.lion-cards { position: absolute; inset: 0; z-index: 2; }
+.loc-card { position: absolute; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; gap: 0; transition: transform 0.3s var(--ease-pop); }
+.loc-card i { font-style: normal; font-size: clamp(1.2rem, 4.6vw, 1.55rem); line-height: 1; filter: drop-shadow(0 2px 0 rgba(31, 42, 68, 0.18)); }
+.loc-card b { max-width: 84px; padding: 0 5px; background: rgba(255, 253, 247, 0.94); border: 1.5px solid var(--ink); border-radius: 999px; font-size: 0.58rem; font-weight: 800; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.loc-card.win { z-index: 6; transform: translate(-50%, -50%) scale(1.12); }
+.loc-card.win b { background: var(--yellow); box-shadow: 0 0 0 2px var(--ink); }
+.loc-card.win i { font-size: clamp(1.5rem, 5.4vw, 1.9rem); filter: drop-shadow(0 0 10px var(--yellow)); }
+.lion-head { position: absolute; left: 50%; bottom: 6%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; z-index: 4; }
+.lion-head span { font-size: 3rem; line-height: 1; filter: drop-shadow(0 3px 0 rgba(31, 42, 68, 0.25)); }
+.lion-body { display: block; width: 86px; height: 38px; margin-top: -10px; background: repeating-linear-gradient(90deg, #ffd34d 0 12px, #ef5a3a 12px 24px); border: 2.5px solid var(--ink); border-radius: 50% 50% 12px 12px / 72% 72% 28% 28%; }
+.lion-head.won span { filter: drop-shadow(0 0 12px var(--yellow)) drop-shadow(0 3px 0 rgba(31, 42, 68, 0.25)); }
+.lion-drum { position: absolute; right: 7%; bottom: 7%; z-index: 3; font-size: 2rem; line-height: 1; filter: drop-shadow(0 3px 0 rgba(31, 42, 68, 0.2)); }
+.lion-drum.hit { animation: drumHit 0.25s var(--ease-pop); }
+@keyframes drumHit { 50% { transform: scale(1.25) rotate(-8deg); } }
+.g-lion-game .g-status { background: rgba(255, 253, 247, 0.94); }
+
+/* ---------- 94 Đêm trăng thả đèn ---------- */
+.g-lantern-game .g-board { background: linear-gradient(180deg, #141c3a 0%, #2a2a5e 46%, #5a3468 74%, #1f3f78 74% 100%); }
+.g-lantern-game .g-status { background: rgba(16, 28, 50, 0.86); color: #fffdf7; border-color: rgba(255, 255, 255, 0.22); }
+.lantern-moon { position: absolute; top: 14px; right: 18px; font-size: 1.8rem; line-height: 1; filter: drop-shadow(0 0 14px rgba(255, 240, 170, 0.75)); }
+.lantern-cloud { position: absolute; top: 46px; left: 12%; font-size: 1.6rem; line-height: 1; opacity: 0.3; }
+.lantern-row { position: absolute; left: 3%; right: 3%; top: 44%; height: 28%; z-index: 3; }
+.sky-lantern { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 0; background: none; border: 0; transition: opacity 0.3s; }
+.sky-lantern.dim { opacity: 0.3; pointer-events: none; }
+.sky-lantern:disabled { cursor: default; }
+.lantern-body { position: relative; display: block; width: clamp(38px, 11vw, 52px); height: clamp(50px, 15vw, 66px); background: linear-gradient(180deg, #fff3cf, var(--c) 45%, color-mix(in srgb, var(--c) 70%, #7a2c00)); border: 2.5px solid var(--ink); border-radius: 40% 40% 34% 34% / 30% 30% 46% 46%; box-shadow: 0 0 18px color-mix(in srgb, var(--c) 65%, transparent), inset 0 -8px 0 rgba(0, 0, 0, 0.12); }
+.lantern-body::before { content: ""; position: absolute; left: 18%; right: 18%; top: -8px; height: 8px; background: #ffe58a; border: 1.5px solid var(--ink); border-radius: 3px; }
+.lantern-body i { position: absolute; left: 22%; right: 22%; top: 26%; height: 34%; background: rgba(255, 255, 255, 0.35); border-radius: 50%; display: block; }
+.sky-lantern small { font-size: 0.6rem; font-weight: 800; color: #ffe9a8; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6); white-space: nowrap; }
+.sky-lantern.flying { z-index: 6; animation: lanternFly 1.6s ease-in-out forwards; }
+@keyframes lanternFly { 0% { bottom: 0; } 55% { bottom: 40%; } 100% { bottom: 34%; } }
+.sky-lantern.flying .lantern-body { box-shadow: 0 0 34px 12px color-mix(in srgb, var(--c) 72%, transparent), inset 0 -8px 0 rgba(0, 0, 0, 0.12); }
+.sky-lantern.win small { padding: 0 6px; background: var(--yellow); color: var(--ink); border-radius: 999px; text-shadow: none; }
+.lantern-river { position: absolute; left: 0; right: 0; bottom: 0; height: 22%; background: repeating-linear-gradient(180deg, rgba(127, 216, 255, 0.2) 0 2px, transparent 2px 11px), linear-gradient(180deg, #1f3f78, #14284f); border-top: 2px solid rgba(255, 255, 255, 0.25); }
+.lantern-river i { position: absolute; display: block; height: 2px; border-radius: 999px; background: rgba(255, 233, 168, 0.4); }
+.lantern-river i:nth-child(1) { left: 12%; width: 26%; top: 26%; } .lantern-river i:nth-child(2) { right: 14%; width: 20%; top: 52%; } .lantern-river i:nth-child(3) { left: 34%; width: 30%; top: 74%; }
+.lantern-result { position: absolute; left: 50%; bottom: 25%; z-index: 7; max-width: 86%; padding: 6px 16px; background: var(--card); border: 2.5px solid var(--ink); border-radius: 14px; text-align: center; box-shadow: 0 0 0 4px var(--yellow), 0 5px 0 rgba(0, 0, 0, 0.3); opacity: 0; transform: translate(-50%, 10px) scale(0.85); transition: opacity 0.3s, transform 0.35s var(--ease-pop); }
+.lantern-result.show { opacity: 1; transform: translate(-50%, 0) scale(1); }
+.lantern-result small { display: block; font-size: 0.58rem; font-weight: 800; color: var(--ink-soft); }
+.lantern-result b { display: block; font-family: var(--display); font-weight: 900; font-size: 1.2rem; line-height: 1.15; color: var(--ink); word-break: break-word; }
+
+/* ---------- 95 Vũ hội hóa trang ---------- */
+.g-masquerade-game .g-board { background: linear-gradient(180deg, #2a2350 0%, #4a2f6e 55%, #7a3d7a 100%); }
+.g-masquerade-game .g-status { background: rgba(255, 253, 247, 0.92); color: var(--ink); }
+.masq-confetti { position: absolute; left: 0; right: 0; top: 18px; text-align: center; font-size: 1rem; letter-spacing: 10px; color: var(--yellow); opacity: 0.8; }
+.mask-row { position: absolute; inset: 52px 5% 54px; display: grid; gap: 8px; align-items: center; }
+.mask-card { position: relative; height: 80%; max-height: 250px; padding: 0; background: none; border: 0; perspective: 800px; transition: opacity 0.3s; }
+.mask-card.dim { opacity: 0.35; pointer-events: none; }
+.mask-card:disabled { cursor: default; }
+.mask-face { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 8px 5px; background: var(--card); border: 2.5px solid var(--ink); border-radius: 16px; text-align: center; box-shadow: 0 5px 0 rgba(0, 0, 0, 0.3); }
+.mask-face small { font-size: 0.54rem; font-weight: 800; color: var(--ink-soft); line-height: 1.2; }
+.mask-face b { max-width: 100%; font-family: var(--display); font-weight: 900; font-size: clamp(0.86rem, 2.7vw, 1.12rem); line-height: 1.12; color: var(--ink); word-break: break-word; }
+.mask-face i { font-style: normal; font-size: 1.3rem; line-height: 1; }
+.mask-cover { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; background: linear-gradient(150deg, color-mix(in srgb, var(--c) 80%, #fff 20%), var(--c)); border: 2.5px solid var(--ink); border-radius: 16px; box-shadow: inset 0 0 0 5px rgba(255, 255, 255, 0.18), 0 5px 0 rgba(0, 0, 0, 0.3); transform-origin: 50% 50%; transition: transform 0.7s cubic-bezier(0.4, 0.1, 0.3, 1), opacity 0.45s ease 0.25s; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.mask-cover i { font-style: normal; font-size: clamp(2rem, 7.4vw, 3rem); line-height: 1; filter: drop-shadow(0 3px 0 rgba(0, 0, 0, 0.25)); }
+.mask-cover small { font-size: 0.6rem; font-weight: 800; color: #fffdf7; letter-spacing: 0.04em; text-shadow: 0 1px 0 rgba(0, 0, 0, 0.35); }
+.mask-card.unmasked .mask-cover { transform: rotateY(100deg); opacity: 0; }
+.mask-card.unmasked .mask-face { background: #fff4d6; }
+.mask-card.win .mask-face { box-shadow: 0 0 0 4px var(--yellow), 0 5px 0 rgba(0, 0, 0, 0.3); animation: gPop 0.4s var(--ease-pop); }
+
+/* ---------- 96 Chia tổ may mắn ---------- */
+.g-team-game .g-board { background: linear-gradient(180deg, #e2f1fa, #f4f8fb); }
+.team-grid { position: absolute; inset: 50px 5% 50px; display: grid; gap: 9px; align-content: center; }
+.team-card { position: relative; height: 78%; max-height: 236px; min-height: 150px; padding: 0; background: none; border: 0; perspective: 900px; transition: opacity 0.3s; }
+.team-card.dim { opacity: 0.32; pointer-events: none; }
+.team-card:disabled { cursor: default; }
+.team-front, .team-back { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 8px 6px; border: 2.5px solid var(--ink); border-radius: 16px; box-shadow: 0 5px 0 rgba(31, 42, 68, 0.2); backface-visibility: hidden; -webkit-backface-visibility: hidden; transition: transform 0.6s cubic-bezier(0.3, 0.7, 0.3, 1.1); }
+.team-front { background: linear-gradient(150deg, color-mix(in srgb, var(--c) 78%, #fff 22%), var(--c)); color: #fffdf7; background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.12) 0 8px, transparent 8px 16px), linear-gradient(150deg, var(--c), color-mix(in srgb, var(--c) 75%, #000 25%)); }
+.team-front i { font-style: normal; font-size: 1.9rem; line-height: 1; }
+.team-front b { font-family: var(--display); font-weight: 900; font-size: 1.2rem; line-height: 1.1; text-shadow: 0 2px 0 rgba(0, 0, 0, 0.3); }
+.team-front small { font-size: 0.6rem; font-weight: 700; opacity: 0.92; }
+.team-back { transform: rotateY(180deg); background: var(--card); }
+.team-back > b { font-family: var(--display); font-weight: 900; font-size: 1rem; line-height: 1.1; color: var(--cat-ink); }
+.team-members { display: flex; flex-wrap: wrap; justify-content: center; gap: 3px; max-height: 68%; overflow-y: auto; padding: 2px; }
+.team-chip { font-style: normal; padding: 1px 5px; background: var(--paper-2); border: 1px solid var(--line-strong); border-radius: 999px; font-size: 0.56rem; font-weight: 700; line-height: 1.4; white-space: nowrap; transition: background 0.15s, box-shadow 0.15s, color 0.15s; }
+.team-chip.hot { background: var(--cat-soft); border-color: var(--ink); }
+.team-chip.win { background: var(--ink); color: var(--yellow); border-color: var(--ink); box-shadow: 0 0 0 2px var(--yellow); font-weight: 800; }
+.team-back em { font-style: normal; font-size: 0.56rem; font-weight: 700; color: var(--muted); }
+.team-card.flipped .team-front { transform: rotateY(180deg); }
+.team-card.flipped .team-back { transform: rotateY(360deg); }
+.team-card.won .team-back { box-shadow: 0 0 0 3px var(--yellow), 0 5px 0 var(--ink); }
+
+/* ---------- 97 Chia nhóm ngẫu nhiên ---------- */
+.g-group-game .g-board { background: linear-gradient(180deg, #e2f1fa, #f4f8fb); }
+.group-grid { position: absolute; inset: 48px 5% 48px; display: grid; gap: 8px; align-content: center; overflow-y: auto; }
+.group-empty { grid-column: 1 / -1; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 22px 14px; border: 2px dashed var(--line-strong); border-radius: 16px; text-align: center; color: var(--ink-soft); font-size: 0.82rem; }
+.group-empty span { font-size: 2.4rem; line-height: 1; }
+.group-empty p { margin: 0; max-width: 34ch; }
+.group-card { padding: 7px 8px; background: var(--card); border: 2px solid var(--ink); border-radius: 12px; box-shadow: 0 3px 0 rgba(31, 42, 68, 0.14); animation: gPop 0.4s var(--ease-pop) both; transition: box-shadow 0.3s, background 0.3s, transform 0.3s var(--ease-pop); }
+.group-no { display: block; margin-bottom: 2px; font-size: 0.56rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--cat-ink); }
+.group-members { display: flex; flex-wrap: wrap; gap: 3px; }
+.group-members span { padding: 1px 6px; background: var(--paper-2); border: 1px solid var(--line-strong); border-radius: 999px; font-size: 0.64rem; font-weight: 700; line-height: 1.4; color: var(--ink); white-space: nowrap; }
+.group-card.win { background: #fff4d6; box-shadow: 0 0 0 3px var(--yellow), 0 4px 0 var(--ink); transform: scale(1.03); z-index: 3; }
+.group-card.win .group-members span { background: var(--yellow); border-color: var(--ink); }
+
+/* ---------- 98 Chuyền nón kỳ diệu ---------- */
+.g-pass-game .g-board { background: radial-gradient(circle at 50% 48%, #fff7e0 0 36%, #f5e7c8 37% 100%); }
+.pass-center { position: absolute; left: 50%; top: 48%; width: 84px; height: 84px; transform: translate(-50%, -50%); display: grid; place-items: center; border: 1.5px dashed var(--line-strong); border-radius: 50%; font-family: var(--display); font-weight: 900; font-size: 0.76rem; line-height: 1.25; letter-spacing: 0.08em; text-align: center; color: rgba(141, 87, 7, 0.7); }
+.pass-seat, .count-seat { position: absolute; z-index: 2; max-width: 84px; padding: 2px 7px; background: var(--card); border: 2px solid var(--ink); border-radius: 999px; font-size: clamp(0.56rem, 1.9vw, 0.66rem); font-weight: 700; line-height: 1.3; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transform: translate(-50%, -50%); transition: background 0.2s, box-shadow 0.2s, transform 0.2s var(--ease-pop), color 0.2s; }
+.pass-seat.has-hat { background: #fff4d6; box-shadow: 0 0 0 2px var(--yellow); }
+.pass-seat.win, .count-seat.win { z-index: 5; background: var(--yellow); box-shadow: 0 0 0 3px var(--ink), 0 0 16px rgba(246, 190, 59, 0.6); transform: translate(-50%, -50%) scale(1.1); }
+.pass-hat { position: absolute; z-index: 4; font-size: 1.9rem; line-height: 1; opacity: 0; transform: translate(-50%, -50%); transition: left 0.13s ease, top 0.13s ease; pointer-events: none; filter: drop-shadow(0 3px 0 rgba(31, 42, 68, 0.25)); }
+.pass-hat.show { opacity: 1; }
+.pass-hat.win { animation: hatBounce 0.45s var(--ease-pop) infinite alternate; }
+@keyframes hatBounce { to { transform: translate(-50%, -68%) scale(1.12); } }
+
+/* ---------- 99 Chữ cái mở đầu ---------- */
+.g-initial-game .g-board { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 12px 12px 8px; overflow-y: auto; background: linear-gradient(180deg, #e2f1fa, #f5f8f5); }
+.g-initial-game .g-status { position: static; transform: none; width: auto; max-width: 100%; }
+.letter-pool { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; width: 100%; max-height: 42%; overflow-y: auto; padding: 3px 2px; }
+.letter-tile { display: grid; place-items: center; min-width: 38px; height: 38px; padding: 0 6px; background: var(--card); border: 2px solid var(--ink); border-radius: 10px; font-family: var(--display); font-weight: 900; font-size: 1.05rem; line-height: 1; color: var(--ink); box-shadow: 0 3px 0 rgba(31, 42, 68, 0.14); transition: background 0.15s, transform 0.15s var(--ease-pop), opacity 0.2s, box-shadow 0.15s; }
+.letter-tile.hot { background: var(--cat-soft); transform: translateY(-3px) scale(1.08); }
+.letter-tile.picked { background: var(--yellow); box-shadow: 0 0 0 3px var(--ink); transform: scale(1.12); }
+.letter-tile.dim { opacity: 0.3; }
+.initial-stage { display: flex; flex-direction: column; align-items: center; gap: 4px; width: 100%; }
+.initial-arrow { font-size: 1.25rem; font-weight: 800; line-height: 1; color: var(--cat-ink); }
+.initial-members { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; width: 100%; max-height: 128px; overflow-y: auto; padding: 4px; }
+.initial-placeholder { padding: 8px 14px; border: 1.5px dashed var(--line-strong); border-radius: 12px; font-size: 0.74rem; color: var(--muted); text-align: center; }
+.initial-chip { padding: 4px 11px; background: var(--card); border: 2px solid var(--ink); border-radius: 999px; font-size: 0.78rem; font-weight: 700; color: var(--ink); box-shadow: 0 3px 0 rgba(31, 42, 68, 0.14); transition: background 0.15s, box-shadow 0.15s, transform 0.15s var(--ease-pop); }
+.initial-chip.hot { background: var(--cat-soft); }
+.initial-chip.win { background: var(--yellow); box-shadow: 0 0 0 3px var(--ink); transform: scale(1.08); }
+
+/* ---------- 100 Đếm vòng tròn ---------- */
+.g-count-game .g-board { background: radial-gradient(circle at 50% 48%, #e6f5ff 0 38%, #d3ebfb 39% 100%); }
+.count-ring { position: absolute; left: 50%; top: 46%; width: min(88%, 360px); aspect-ratio: 1.1; transform: translate(-50%, -50%); }
+.count-center { position: absolute; left: 50%; top: 50%; width: 88px; height: 88px; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; background: var(--card); border: 2.5px solid var(--ink); border-radius: 50%; box-shadow: 0 4px 0 rgba(31, 42, 68, 0.16); z-index: 3; }
+.count-center b { font-family: var(--display); font-weight: 900; font-size: 2rem; line-height: 1; color: var(--ink); }
+.count-center small { font-size: 0.46rem; font-weight: 800; letter-spacing: 0.06em; color: var(--ink-soft); }
+.count-seat.counting { background: #fff4d6; box-shadow: 0 0 0 2px var(--yellow); transform: translate(-50%, -50%) scale(1.06); }
+.count-token { position: absolute; z-index: 4; font-size: 1.8rem; line-height: 1; opacity: 0; transform: translate(-50%, -50%); transition: left 0.21s ease, top 0.21s ease; pointer-events: none; filter: drop-shadow(0 3px 0 rgba(31, 42, 68, 0.25)); }
+.count-token.show { opacity: 1; }
+.count-token.win { animation: tokenHop 0.4s var(--ease-pop) infinite alternate; }
+@keyframes tokenHop { from { transform: translate(-50%, -50%); } to { transform: translate(-50%, -78%) scale(1.12); } }

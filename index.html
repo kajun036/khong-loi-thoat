@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f4eddd">
+  <meta name="description" content="Không Lối Thoát – 100 trò chơi gọi học sinh lên bảng, mỗi trò một kiểu, không trùng lặp.">
+  <title>Không Lối Thoát – 100 trò gọi học sinh lên bảng</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,900&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%2323314f'/><path d='M18 44V22a4 4 0 0 1 8 0v14M26 32V17a4 4 0 0 1 8 0v15M34 30V20a4 4 0 0 1 8 0v14M42 32v-6a4 4 0 0 1 8 0v12c0 10-6 16-16 16h-2c-8 0-13-4-17-11l-3-6a4 4 0 0 1 7-4l3 4' fill='none' stroke='%23ff6b4a' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="game-ui.css">
+  <link rel="stylesheet" href="game-ui-2.css">
+  <link rel="stylesheet" href="game-ui-3.css">
+  <link rel="stylesheet" href="game-ui-4.css">
+  <link rel="stylesheet" href="game-ui-5.css">
+  <link rel="stylesheet" href="game-ui-6.css">
+  <link rel="stylesheet" href="game-ui-7.css">
+  <link rel="stylesheet" href="game-ui-8.css">
+  <link rel="stylesheet" href="game-ui-9.css">
+  <link rel="stylesheet" href="game-ui-10.css">
+</head>
+<body>
+  <div class="bg-doodle" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="Không Lối Thoát – về đầu trang">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 64 64"><path d="M18 44V22a4 4 0 0 1 8 0v14M26 32V17a4 4 0 0 1 8 0v15M34 30V20a4 4 0 0 1 8 0v14M42 32v-6a4 4 0 0 1 8 0v12c0 10-6 16-16 16h-2c-8 0-13-4-17-11l-3-6a4 4 0 0 1 7-4l3 4"/></svg>
+      </span>
+      <span class="brand-text"><b>Không Lối Thoát</b><small>100 trò gọi tên, không trùng lặp</small></span>
+    </a>
+    <div class="top-actions">
+      <span class="count-stamp" id="statPill" title="Số học sinh trong lớp">Sĩ số <b>0</b></span>
+      <button class="btn btn-ghost" id="btnSound" type="button" aria-pressed="true" aria-label="Bật/tắt âm thanh" title="Bật/tắt âm thanh">
+        <svg viewBox="0 0 24 24" class="ic"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="snd-on" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/><path class="snd-off" d="m16 9 5 6m0-6-5 6"/></svg>
+        <span id="soundLabel">Âm thanh</span>
+      </button>
+      <button class="btn btn-ink" id="btnClass" type="button">
+        <svg viewBox="0 0 24 24" class="ic"><path d="M16 20v-1.5a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4V20"/><circle cx="9" cy="7" r="3.2"/><path d="M19 8v6M16 11h6"/></svg>
+        Danh sách lớp
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <div class="layout">
+      <section class="stage-card" aria-labelledby="gameTitle">
+        <div class="stage-head">
+          <div class="stage-meta">
+            <span class="no-tag" id="gameNo">Trò 01/100</span>
+            <span class="cat-tag" id="gameCat">Vòng quay</span>
+          </div>
+          <h1 id="gameTitle">Vòng quay may mắn</h1>
+          <p id="gameHow">Bấm quay và xem vòng quay dừng ở ai.</p>
+        </div>
+        <div class="arena" id="arena" aria-live="polite"></div>
+        <div class="stage-foot">
+          <p class="foot-note"><span class="tape" aria-hidden="true"></span>Mẹo nhỏ: bấm <kbd>Space</kbd> để chơi nhanh trò đang mở, hoặc <kbd>R</kbd> để đổi trò ngẫu nhiên.</p>
+          <button class="text-btn" id="btnNextGame" type="button">Đổi trò khác <span aria-hidden="true">→</span></button>
+        </div>
+      </section>
+
+      <aside class="side-card" aria-label="Lớp học của bạn">
+        <div class="side-top">
+          <div>
+            <p class="eyebrow">Sổ gọi tên</p>
+            <h2 id="sideTitle">Lớp học của bạn</h2>
+          </div>
+          <div class="ring" id="calledRing" aria-hidden="true"><span>0</span></div>
+        </div>
+        <div class="called-summary">
+          <p id="calledSummary">Chưa gọi bạn nào.</p>
+          <label class="toggle" for="repeatToggle">
+            <input type="checkbox" id="repeatToggle" checked>
+            <span class="toggle-track" aria-hidden="true"></span>
+            <span class="toggle-text"><b>Không gọi trùng</b><small>Bạn đã gọi sẽ được nghỉ lượt</small></span>
+          </label>
+        </div>
+        <div class="called-box">
+          <div class="box-head"><span>Đã gọi trong lượt này</span><button class="text-btn" id="btnResetCalled" type="button">Làm mới</button></div>
+          <div class="called-chips" id="calledChips"></div>
+        </div>
+        <div class="hist-box">
+          <div class="box-head"><span>Lịch sử gọi gần đây</span><span class="muted" id="histCount"></span></div>
+          <ol class="hist-list" id="historyList"></ol>
+        </div>
+      </aside>
+    </div>
+
+    <section class="library" id="library" aria-labelledby="libTitle">
+      <div class="lib-head">
+        <div>
+          <p class="eyebrow">Bộ sưu tập</p>
+          <h2 id="libTitle">100 trò, <em>100 kiểu</em> gọi tên.</h2>
+          <p class="lib-lead">Không có hai trò nào giống nhau. Mỗi trò có luật riêng, hình riêng và một cách chọn người riêng. Chọn trò nào cũng được — bạn sẽ luôn gọi đúng một (hoặc một nhóm) học sinh.</p>
+        </div>
+        <div class="lib-search">
+          <label for="searchInput" class="sr-only">Tìm trò chơi</label>
+          <svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+          <input id="searchInput" type="search" placeholder="Tìm trò: vòng quay, xúc xắc, câu đố…" autocomplete="off">
+        </div>
+      </div>
+      <div class="cat-chips" id="catChips" role="group" aria-label="Lọc theo nhóm trò chơi"></div>
+      <div class="lib-bar">
+        <span id="resultCount">Hiển thị 100 trò</span>
+        <span class="lib-legend"><i class="dot"></i> Chấm đỏ: trò đang mở</span>
+      </div>
+      <div class="game-grid" id="gameGrid"></div>
+      <div class="empty-search" id="emptySearch" hidden>
+        <div class="empty-face" aria-hidden="true">?</div>
+        <h3>Không tìm thấy trò nào</h3>
+        <p>Thử từ khóa ngắn hơn, hoặc xóa bộ lọc để xem đủ 100 trò.</p>
+        <button class="btn btn-ink" id="btnClearFilter" type="button">Xóa bộ lọc</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p><b>Không Lối Thoát</b> chạy ngay trên trình duyệt. Danh sách lớp, lượt đã gọi và lịch sử được lưu trong máy này.</p>
+    <p>Làm cho những giờ lên bảng bớt hồi hộp, thêm tiếng cười.</p>
+  </footer>
+
+  <!-- ===== Kết quả gọi tên ===== -->
+  <div class="modal" id="winModal" hidden>
+    <div class="modal-backdrop" data-close-win></div>
+    <div class="win-card" role="dialog" aria-modal="true" aria-labelledby="winNames">
+      <div class="confetti" id="confetti" aria-hidden="true"></div>
+      <button class="icon-btn win-x" id="winClose" type="button" aria-label="Đóng">
+        <svg viewBox="0 0 24 24" class="ic"><path d="m6 6 12 12M18 6 6 18"/></svg>
+      </button>
+      <p class="win-kicker" id="winKicker">MỜI BẠN LÊN BẢNG</p>
+      <div class="win-stamp" aria-hidden="true">
+        <svg viewBox="0 0 64 64"><path d="M18 44V22a4 4 0 0 1 8 0v14M26 32V17a4 4 0 0 1 8 0v15M34 30V20a4 4 0 0 1 8 0v14M42 32v-6a4 4 0 0 1 8 0v12c0 10-6 16-16 16h-2c-8 0-13-4-17-11l-3-6a4 4 0 0 1 7-4l3 4"/></svg>
+      </div>
+      <div class="win-names" id="winNames"></div>
+      <p class="win-sub" id="winSub"></p>
+      <div class="win-actions">
+        <button class="btn btn-primary btn-lg" id="winAgain" type="button">Chơi lại trò này</button>
+        <button class="btn btn-ghost btn-lg" id="winOther" type="button">Đổi trò khác</button>
+      </div>
+      <p class="win-foot" id="winFoot">Bạn đã được ghi vào sổ gọi tên.</p>
+    </div>
+  </div>
+
+  <!-- ===== Danh sách lớp ===== -->
+  <div class="modal" id="rosterModal" hidden>
+    <div class="modal-backdrop" data-close-roster></div>
+    <div class="roster-card" role="dialog" aria-modal="true" aria-labelledby="rosterTitle">
+      <div class="roster-head">
+        <div>
+          <p class="eyebrow">Sổ điểm danh</p>
+          <h2 id="rosterTitle">Danh sách lớp</h2>
+        </div>
+        <button class="icon-btn" id="btnCloseRoster" type="button" aria-label="Đóng">
+          <svg viewBox="0 0 24 24" class="ic"><path d="m6 6 12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <p class="roster-lead">Mỗi dòng là một học sinh. Có thể ngăn cách bằng dấu phẩy hoặc chấm phẩy. Tối đa 60 bạn, tên trùng sẽ được tự động bỏ qua.</p>
+      <label for="rosterText" class="sr-only">Danh sách học sinh, mỗi dòng một bạn</label>
+      <textarea id="rosterText" spellcheck="false" rows="12" placeholder="Nguyễn An Nhiên&#10;Trần Bảo Long&#10;…"></textarea>
+      <div class="roster-foot">
+        <span id="rosterCount">0 học sinh</span>
+        <p class="roster-error" id="rosterError" role="alert" hidden></p>
+      </div>
+      <div class="roster-actions">
+        <button class="btn btn-ghost" id="btnSampleRoster" type="button">Dùng danh sách mẫu</button>
+        <span class="grow"></span>
+        <button class="btn btn-ghost" id="btnCancelRoster" type="button">Hủy</button>
+        <button class="btn btn-primary" id="btnSaveRoster" type="button">Lưu danh sách</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <div class="sr-only" id="liveAnnounce" aria-live="assertive"></div>
+
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>
